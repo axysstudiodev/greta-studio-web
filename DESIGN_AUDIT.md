@@ -5,7 +5,7 @@
 
 ---
 
-## 📊 Matriz de Hallazgos (14 Puntos Detectados)
+## 📊 Matriz de Hallazgos (22 Puntos Detectados)
 
 | ID | Hallazgo | Archivo(s) | Severidad | Fase |
 | :- | :--- | :--- | :--- | :-: |
@@ -23,6 +23,14 @@
 | **F3.2** | **Micro-copy de Confianza en `Pricing`:** Añadir garantía de tranquilidad bajo los planes pagos (*"Entrega inmediata · Pago único seguro · Windows y macOS"*). | `Pricing.tsx`, `i18n` | 🟢 CRO | **3** |
 | **F3.3** | **Jerga residual `"Rust"` en Metadata + Título dinámico por idioma:** `layout.tsx:15` aún menciona `"native Rust speed"` y `I18nProvider` no sincroniza `document.title`. | `layout.tsx`, `I18nProvider.tsx` | 🟢 SEO | **3** |
 | **F3.4** | **Open Graph, `robots.ts`, `sitemap.ts` y `not-found.tsx`:** Tarjetas visuales para WhatsApp / X / Instagram y página 404 personalizada en Studio Dark. | `src/app/` | 🟢 SEO | **3** |
+| **F4.1** | **Cadenas y `alt` hardcodeados en `AppShowcase` y `Hero` (Regla #3 i18n):** `"Res. Original · JPG 100%"` en `AppShowcase.tsx:283` y atributos `alt` en `Hero.tsx` / `AppShowcase.tsx` están hardcodeados sin catálogo i18n. | `AppShowcase.tsx`, `Hero.tsx`, `es.json`, `en.json` | 🔴 Alta | **4** |
+| **F4.2** | **Píldoras de paso pasivas en `AppShowcase`:** Las 3 píldoras de paso (`1. Arrastra`, `2. Ajusta`, `3. Exporta`) tienen `pointer-events-none`; hacerlas clicables con pausa en hover convierte el showcase en demo interactiva. | `AppShowcase.tsx:131` | 🟡 Media | **4** |
+| **F4.3** | **Menú móvil en `Navbar.tsx` sin transición de entrada/salida (`0ms`):** `{isMobileMenuOpen && <nav>}` monta/desmonta de golpe sin transición CSS Grid `0fr -> 1fr` en `180ms cubic-bezier(0.16, 1, 0.3, 1)`. | `Navbar.tsx:111` | 🟡 Media | **4** |
+| **F4.4** | **Contraste WCAG AA en píldoras inactivas de `AppShowcase`:** `text-[#6B7280]` sobre `bg-[#15171C]` (`3.55:1`) falla el mínimo de `4.5:1`. | `AppShowcase.tsx:147` | 🟡 Media | **4** |
+| **F4.5** | **Timers JS en `AppShowcase` ignoran `prefers-reduced-motion`:** Los `setTimeout` y `requestAnimationFrame` siguen rotando fases automáticamente aunque el usuario tenga `prefers-reduced-motion: reduce`. | `AppShowcase.tsx:63` | 🟡 Media | **4** |
+| **F5.1** | **Handle circular del Slider en `Hero.tsx` sin feedback `peer-hover` / `peer-focus-visible`:** Al navegar con teclado (`Tab`) o pasar el cursor sobre el `<input type="range">`, el botón central no muestra anillo de foco ni micro-escala táctil. | `Hero.tsx:321` | 🟢 Craft | **5** |
+| **F5.2** | **Subtítulo duplicado en `UseCases.tsx`:** `UseCases.tsx:47` reutiliza `{t.hero.subtitle}` repitiendo el mismo texto del Hero en vez de tener un subtítulo editorial propio para casos de uso. | `UseCases.tsx:47`, `es.json`, `en.json` | 🟢 Copy | **5** |
+| **F5.3** | **Feedback visual al iniciar descarga en `DownloadSection.tsx`:** Añadir estado visual inmediato (*"Iniciando descarga..."* / *"Starting download..."*) al pulsar los botones de Windows o macOS mientras resuelve `/api/download`. | `DownloadSection.tsx`, `es.json`, `en.json` | 🟢 CRO | **5** |
 
 ---
 
@@ -51,3 +59,19 @@
 - [x] **3.2 Sello de Confianza en `Pricing.tsx`:** Agregar línea de seguridad y entrega inmediata bajo las tarjetas de precios (*"Entrega inmediata por correo · Pago único seguro · Windows y macOS"*).
 - [x] **3.3 Limpieza de Metadata y `document.title` Bilingüe:** Quitar `"with native Rust speed"` de `layout.tsx` y sincronizar `document.title` en `I18nProvider.tsx` al cambiar entre ES y EN.
 - [x] **3.4 Open Graph, `robots.ts`, `sitemap.ts` y `not-found.tsx`:** Configurar tarjetas sociales con imagen de preview y crear las rutas estándar de SEO y página 404 con estética Studio Dark.
+
+---
+
+### 🟣 FASE 4: Paridad i18n Estricta, `AppShowcase` Interactivo y Física del Menú Móvil
+- [ ] **4.1 Paridad i18n en `AppShowcase.tsx` y `Hero.tsx` (Cero textos hardcodeados):** Mover `"Res. Original · JPG 100%"` y todos los atributos `alt` de las imágenes de demostración en `Hero.tsx` y `AppShowcase.tsx` a `src/i18n/es.json` y `src/i18n/en.json`.
+- [ ] **4.2 Píldoras de Paso Interactivas + Pausa en Hover (`AppShowcase.tsx`):** Convertir las 3 píldoras de paso (*1. Arrastra*, *2. Ajusta*, *3. Exporta*) en botones interactivos para saltar a cualquier fase al instante y pausar el temporizador automático cuando el usuario pase el cursor sobre el showcase.
+- [ ] **4.3 Transición Física del Menú Móvil (`Navbar.tsx`):** Reemplazar el montaje condicional `{isMobileMenuOpen && <nav>}` por una transición suave CSS Grid (`grid-rows-[0fr]` a `grid-rows-[1fr]` + `opacity`) en `180ms cubic-bezier(0.16, 1, 0.3, 1)`.
+- [ ] **4.4 Contraste WCAG AA en Píldoras Inactivas (`AppShowcase.tsx`):** Elevar `text-[#6B7280]` sobre `bg-[#15171C]` a `text-[#9CA3AF]` para cumplir con el ratio `≥ 4.5:1`.
+- [ ] **4.5 Respeto a `prefers-reduced-motion` en Timers JS (`AppShowcase.tsx`):** Detectar `window.matchMedia('(prefers-reduced-motion: reduce)')` para desactivar el cambio automático de fases y dejar fija la vista interactiva por clic.
+
+---
+
+### 🔵 FASE 5: Micro-Interacción del Comparador (`Hero.tsx`), Copy Editorial y Feedback de Descarga
+- [ ] **5.1 Respuesta Física y Anillo de Foco en el Handle del Slider (`Hero.tsx`):** Vincular el `<input type="range" className="peer ...">` con el círculo divisor para activar `peer-hover:scale-110`, `peer-active:scale-95` y `peer-focus-visible:ring-2 peer-focus-visible:ring-orange-400` en `150ms cubic-bezier(0.16, 1, 0.3, 1)`.
+- [ ] **5.2 Subtítulo Editorial Propio en `UseCases.tsx`:** Añadir la llave `useCases.subtitle` en `es.json` y `en.json` para que la sección de Casos de Uso no repita el subtítulo principal del Hero.
+- [ ] **5.3 Feedback Visual al Iniciar Descarga (`DownloadSection.tsx`):** Mostrar estado visual inmediato (*"Iniciando descarga..."* / *"Starting download..."*) con ícono de confirmación durante unos segundos al hacer clic en los botones de Windows (`.exe`) o macOS (`.dmg`).
