@@ -34,6 +34,7 @@ function buildLicenseEmailContent(params: SendLicenseEmailParams): {
   const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL || 'https://gretastudio.app'
   ).replace(/\/$/, '');
+  const logoUrl = `${siteUrl}/images/gretastudio_app_icon.png`;
   const windowsDownloadUrl = `${siteUrl}/api/download?platform=windows`;
   const macDownloadUrl = `${siteUrl}/api/download?platform=mac`;
 
@@ -84,8 +85,21 @@ function buildLicenseEmailContent(params: SendLicenseEmailParams): {
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background-color:#15171C;border:1px solid #2A2E39;border-radius:16px;padding:32px 28px;">
             <tr>
               <td>
+                <!-- Brand Header -->
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #2A2E39;">
+                  <tr>
+                    <td width="40" valign="middle">
+                      <img src="${logoUrl}" alt="Greta Studio" width="36" height="36" style="display:block;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);" />
+                    </td>
+                    <td valign="middle" style="padding-left:12px;">
+                      <div style="font-size:15px;font-weight:700;color:#F3F4F6;line-height:1.2;">Greta Studio</div>
+                      <div style="font-size:11px;color:#9CA3AF;line-height:1.3;">by Covado</div>
+                    </td>
+                  </tr>
+                </table>
+
                 <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#FB923C;text-transform:uppercase;">
-                  GRETA STUDIO · LICENSE DELIVERY
+                  GRETA STUDIO &middot; LICENSE DELIVERY
                 </div>
                 <h1 style="margin:10px 0 0;font-size:24px;line-height:1.25;font-weight:800;color:#F3F4F6;">
                   Welcome to ${escapeHtml(planTitle)}!
