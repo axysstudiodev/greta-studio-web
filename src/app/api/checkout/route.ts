@@ -15,6 +15,7 @@ async function createCreemSession(params: {
   apiKey: string;
   productId: string;
   plan: 'pro' | 'studio';
+  locale: 'es' | 'en';
   successUrl: string;
   discountCode?: string;
 }): Promise<string | null> {
@@ -25,6 +26,7 @@ async function createCreemSession(params: {
     metadata: {
       plan: params.plan,
       max_seats: params.plan === 'studio' ? 5 : 2,
+      locale: params.locale,
     },
   };
   if (params.discountCode) {
@@ -48,6 +50,8 @@ async function createCreemSession(params: {
 export async function GET(request: NextRequest) {
   const planParam = request.nextUrl.searchParams.get('plan')?.toLowerCase();
   const plan: 'pro' | 'studio' = planParam === 'studio' ? 'studio' : 'pro';
+  const localeParam = request.nextUrl.searchParams.get('locale')?.toLowerCase();
+  const locale: 'es' | 'en' = localeParam === 'es' ? 'es' : 'en';
 
   const apiKey = process.env.CREEM_API_KEY || '';
   const fallbackUrl = getCreemFallbackUrl(plan);
@@ -76,6 +80,7 @@ export async function GET(request: NextRequest) {
       apiKey,
       productId,
       plan,
+      locale,
       successUrl,
       discountCode,
     });
@@ -86,6 +91,7 @@ export async function GET(request: NextRequest) {
         apiKey,
         productId,
         plan,
+        locale,
         successUrl,
       });
     }
