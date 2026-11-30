@@ -172,9 +172,13 @@
       "pro": {
         "name": "Greta Studio Pro",
         "price": "$29",
+        "regularPrice": "$39",
         "originalPrice": "$39",
+        "earlyBirdBadge": "Launch Offer · {remaining} of {limit} left",
         "description": "Lifetime license for independent photographers working across desktop and laptop.",
         "cta": "Buy Pro License — $29",
+        "ctaRegular": "Buy Pro License — $39",
+        "redirectingCta": "Opening secure checkout...",
         "features": [
           "Unlimited photos per batch export",
           "2 active devices included (PC + Mac)",
@@ -187,6 +191,7 @@
         "price": "$69",
         "description": "Built for photography agencies, multi-shooter teams, and live event crews.",
         "cta": "Buy Studio Pack — $69",
+        "redirectingCta": "Opening secure checkout...",
         "features": [
           "Everything in Greta Studio Pro",
           "5 active devices per license key",
@@ -215,6 +220,10 @@
       {
         "question": "Does it support Apple Silicon Macs (M1–M4) and Windows 11?",
         "answer": "Yes. The macOS installer runs natively on both Apple Silicon and Intel Macs, and the Windows installer supports 64-bit Windows 10 and 11."
+      },
+      {
+        "question": "Why does Windows or macOS show an unknown publisher prompt on first install?",
+        "answer": "As a newly launched independent desktop release, Greta Studio is currently building commercial OS certificate reputation with Microsoft SmartScreen and Apple Gatekeeper. Official installers from gretastudio.app are 100% clean, offline, and telemetry-free. On Windows, click \"More info\" → \"Run anyway\". On macOS, right-click the app → \"Open\" (or allow it under System Settings → Privacy & Security)."
       }
     ]
   },
@@ -226,7 +235,13 @@
     "windowsMeta": "Windows 10 / 11 (64-bit .exe)",
     "macBtn": "Download for macOS",
     "macMeta": "Universal Installer (.dmg · M1–M4 & Intel)",
-    "recommendedBadge": "Recommended for your device"
+    "recommendedBadge": "Recommended for your device",
+    "installGuideToggle": "First time installing? How to open on Windows SmartScreen & macOS Gatekeeper",
+    "installGuideIntro": "Greta Studio is a newly launched independent release completing OS certificate reputation. Official installers from gretastudio.app are 100% verified and offline:",
+    "installGuideWinTitle": "Windows 10 / 11",
+    "installGuideWinSteps": "In the SmartScreen prompt, click \"More info\" and then select \"Run anyway\".",
+    "installGuideMacTitle": "macOS",
+    "installGuideMacSteps": "Right-click Greta Studio → \"Open\", or go to System Settings → Privacy & Security → \"Open Anyway\"."
   },
   "notFound": {
     "code": "404",
@@ -234,9 +249,155 @@
     "description": "The page you are looking for does not exist or has been moved.",
     "backHome": "Back to Greta Studio"
   },
+  "success": {
+    "eyebrow": "PAYMENT CONFIRMED",
+    "title": "Welcome to Greta Studio Pro!",
+    "subtitle": "Your perpetual lifetime license is active. Download the installer for your computer and activate your key in seconds.",
+    "licenseCardTitle": "Your Activation License Key",
+    "copyBtn": "Copy Key",
+    "copiedBtn": "Copied!",
+    "seatsLabel": "Included devices: {seats} computers (Windows & macOS)",
+    "loadingKey": "Retrieving your activation key...",
+    "emailFallback": "Your activation key (GRETA-XXXX-XXXX-CCCC) and official receipt have been sent to your checkout email. If you don't see it within 2 minutes, check Spam or contact support@gretastudio.app.",
+    "stepsTitle": "How to activate in 30 seconds",
+    "steps": [
+      "Download and install Greta Studio for Windows or macOS below.",
+      "Open Greta Studio and click the License badge in the top bar.",
+      "Paste your GRETA-XXXX-XXXX-CCCC key and click Activate License."
+    ],
+    "downloadTitle": "Download Desktop Installer",
+    "backHome": "Back to Greta Studio"
+  },
   "footer": {
     "tagline": "Crafted by Covado for working photographers.",
     "rights": "© 2026 Greta Studio. All rights reserved.",
+    "termsLink": "Terms of Service",
+    "privacyLink": "Privacy Policy",
+    "supportLabel": "Support:",
+    "supportEmail": "support@gretastudio.app",
     "backToTop": "Back to top"
+  },
+  "legal": {
+    "backHome": "Back to Greta Studio",
+    "lastUpdatedLabel": "Last updated:",
+    "lastUpdatedDate": "November 2026",
+    "questionsTitle": "Questions or support requests?",
+    "questionsBody": "Reach our team directly and we will help you with licensing, billing, or technical questions:",
+    "terms": {
+      "eyebrow": "LEGAL · TERMS OF SERVICE",
+      "title": "Terms of Service & License Agreement",
+      "subtitle": "Clear, photographer-friendly terms governing your use of Greta Studio desktop software and perpetual licenses.",
+      "sections": [
+        {
+          "heading": "1. Agreement & Operator",
+          "paragraphs": [
+            "These Terms of Service (\"Terms\") constitute a legal agreement between you and Covado (\"Greta Studio\", \"we\", \"us\", or \"our\") governing your download, installation, and use of the Greta Studio desktop application for Windows and macOS and the website located at https://gretastudio.app.",
+            "By downloading, activating, or using Greta Studio, you agree to be bound by these Terms. For any questions, contact us at support@gretastudio.app."
+          ]
+        },
+        {
+          "heading": "2. Software License Tiers & Seat Limits",
+          "paragraphs": [
+            "Greta Studio is licensed, not sold, under a perpetual v1.x desktop software model with no recurring subscriptions:"
+          ],
+          "bullets": [
+            "Free Trial: Unlimited evaluation time to test your own photos and logos, limited to 5 exported photos per batch, web resolution (1600px), and 1 sponsor logo.",
+            "Greta Studio Pro: One-time license granting unlimited batch photo exports, 100% original master quality, all three branding modes, and v1.x updates on up to 2 concurrent computers owned or controlled by you.",
+            "Greta Studio Pack: One-time studio license granting all Pro capabilities, portable .greta preset pack sharing, priority support, and v1.x updates across up to 5 concurrent computers within your studio or agency."
+          ]
+        },
+        {
+          "heading": "3. Payments, Taxes & Merchant of Record (Creem)",
+          "paragraphs": [
+            "All online orders and license payments are processed by our authorized Merchant of Record, Creem (creem.io). Creem acts as the legal reseller of the digital license, handling payment processing, invoicing, fraud prevention, and global sales tax / VAT / GST compliance.",
+            "Prices are displayed in US Dollars (USD) as one-time payments. Applicable local taxes, if required by your billing jurisdiction, are calculated transparently at checkout by Creem."
+          ]
+        },
+        {
+          "heading": "4. Instant Digital Delivery & Refund Policy",
+          "paragraphs": [
+            "Upon completed payment, your cryptographic activation key (GRETA-XXXX-XXXX-CCCC) is delivered digitally via email and may be activated immediately inside Greta Studio.",
+            "Because Greta Studio offers a free, time-unlimited Trial so you can verify compatibility and performance on your hardware before purchasing, we encourage testing prior to checkout. Nevertheless, if you experience a technical issue that prevents Greta Studio from operating on a supported Windows 10/11 (64-bit) or macOS system, or if you request a refund within 14 days of purchase without abusive mass-export usage, contact support@gretastudio.app with your order receipt and we will issue a full refund. Upon refund, the associated license key and active device seats are permanently deactivated."
+          ]
+        },
+        {
+          "heading": "5. Seat Transfers, Offline Lease & Acceptable Use",
+          "paragraphs": [
+            "You may deactivate an active computer at any time from the License window inside Greta Studio to free that seat for a new or formatted machine. Activated Pro and Studio devices maintain a rolling 30-day offline lease that renews automatically whenever an internet connection is available.",
+            "You may not share, resell, rent, or publish your license key publicly, bypass seat limits, tamper with cryptographic license signatures or system clock verification, or reverse-engineer the compiled binary except where expressly permitted by applicable law."
+          ]
+        },
+        {
+          "heading": "6. Intellectual Property & Your Photographs",
+          "paragraphs": [
+            "You retain 100% ownership and copyright over all photographs, client galleries, logos, and preset packs processed with Greta Studio. Greta Studio claims zero rights over your creative work.",
+            "Greta Studio, its visual interface, native processing engine, icons, and brand assets remain the exclusive intellectual property of Covado."
+          ]
+        },
+        {
+          "heading": "7. Disclaimer of Warranties & Limitation of Liability",
+          "paragraphs": [
+            "Greta Studio is provided \"as is\" without warranties of any kind beyond those required by applicable consumer law. While Greta Studio defaults to non-destructive export into a dedicated subfolder (/Greta_Out), you remain responsible for maintaining backups of your original master photographs.",
+            "To the maximum extent permitted by law, our total aggregate liability arising out of or related to Greta Studio shall not exceed the total amount paid by you for your license."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "eyebrow": "LEGAL · PRIVACY POLICY",
+      "title": "Privacy Policy",
+      "subtitle": "Built offline-first: your photographs and logos stay 100% on your computer and never touch our servers.",
+      "sections": [
+        {
+          "heading": "1. Core Privacy Principle: Zero Cloud Photo Uploads",
+          "paragraphs": [
+            "Greta Studio is engineered from the ground up as a local, offline-first desktop application. All batch image scanning, luminance analysis, watermarking, and JPEG/PNG/WEBP encoding happen strictly on your own computer's processor and memory.",
+            "We never upload, transmit, view, store, analyze, or train AI models on your photographs, client filenames, or brand logos."
+          ]
+        },
+        {
+          "heading": "2. Minimal Information We Collect",
+          "paragraphs": [
+            "We collect only the minimum technical and transactional data required to deliver your software license and keep your application secure:"
+          ],
+          "bullets": [
+            "Order & Billing Information (via Creem): When you purchase a license, our Merchant of Record, Creem (creem.io), collects your name, email address, billing country, and payment details to complete the transaction, calculate taxes, and send your receipt. We never see or store your credit card numbers.",
+            "License Seat Verification Data: When you activate or silently renew a Pro or Studio license online, Greta Studio transmits your license key, a one-way cryptographic SHA-256 hardware identifier, operating system family (Windows or macOS), generic device name, and app version (e.g., v1.6.0) to enforce seat limits and sign your 30-day offline lease.",
+            "Update Checks & Language Preference: On startup, the desktop app checks our public release manifest to notify you of updates and verify minimum security versions. On gretastudio.app, we store only your chosen UI language (EN/ES) in local browser storage without third-party advertising cookies."
+          ]
+        },
+        {
+          "heading": "3. How We Use Information",
+          "paragraphs": [
+            "We use the limited information described above exclusively to issue and validate your license key, let you manage or free active computer seats, deliver critical software updates, prevent fraudulent key abuse, and respond to customer support inquiries sent to support@gretastudio.app.",
+            "We never sell, rent, or trade personal data to advertisers or data brokers."
+          ]
+        },
+        {
+          "heading": "4. Trusted Service Providers",
+          "paragraphs": [
+            "To operate checkout, licensing, and software downloads reliably, we work only with strictly vetted third-party partners:"
+          ],
+          "bullets": [
+            "Creem (creem.io): Our authorized Merchant of Record for secure payment processing, global tax compliance, invoicing, and refund handling.",
+            "Encrypted Cloud & CDN Infrastructure: Managed database and global HTTPS content-delivery providers that store hashed license activations and distribute official desktop installers."
+          ]
+        },
+        {
+          "heading": "5. Data Security & Retention",
+          "paragraphs": [
+            "All network communication between Greta Studio, gretastudio.app, Creem, and our licensing service is encrypted via TLS/HTTPS, and license certificates are cryptographically signed to prevent tampering.",
+            "License records remain active for the lifetime of your perpetual license so you can reactivate on new computers in the future. If you deactivate a device seat inside the app, that machine's activation record is removed immediately."
+          ]
+        },
+        {
+          "heading": "6. Your Privacy Rights & Contact",
+          "paragraphs": [
+            "Depending on your jurisdiction (including GDPR, UK GDPR, CCPA, and Latin American data protection laws), you have the right to request access to, correction of, or deletion of your license contact details.",
+            "To exercise any privacy right or ask a question about how Greta Studio handles data, email us at support@gretastudio.app."
+          ]
+        }
+      ]
+    }
   }
 }

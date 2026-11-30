@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Download, Laptop, Monitor } from 'lucide-react';
+import { ChevronDown, Download, Laptop, Monitor, ShieldCheck } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 
 type DetectedOS = 'windows' | 'mac' | null;
@@ -9,6 +9,7 @@ type DetectedOS = 'windows' | 'mac' | null;
 export const DownloadSection: React.FC = () => {
   const { t } = useI18n();
   const [detectedOS, setDetectedOS] = useState<DetectedOS>(null);
+  const [isInstallGuideOpen, setIsInstallGuideOpen] = useState(false);
 
   useEffect(() => {
     const ua = navigator.userAgent.toLowerCase();
@@ -98,6 +99,76 @@ export const DownloadSection: React.FC = () => {
               </div>
               <Download className="h-4 w-4 shrink-0 text-[#9CA3AF] transition-colors group-hover:text-orange-400" />
             </a>
+          </div>
+
+          {/* First-Time Installation Helper (SmartScreen & Gatekeeper) */}
+          <div className="mt-5 rounded-xl border border-[#2A2E39]/80 bg-[#15171C]/90 text-left">
+            <button
+              type="button"
+              aria-expanded={isInstallGuideOpen}
+              onClick={() => setIsInstallGuideOpen((prev) => !prev)}
+              className="flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left transition-colors duration-150 hover:bg-[#1A1D24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+            >
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-[#D1D5DB]">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-orange-400" aria-hidden="true" />
+                <span>{t.download.installGuideToggle}</span>
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-[#9CA3AF] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isInstallGuideOpen ? 'rotate-180 text-orange-400' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            <div
+              className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                isInstallGuideOpen
+                  ? 'grid-rows-[1fr] opacity-100'
+                  : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="border-t border-[#2A2E39]/70 px-4 pt-3 pb-4">
+                  <p className="text-xs leading-relaxed text-[#9CA3AF]">
+                    {t.download.installGuideIntro}
+                  </p>
+                  <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    <div
+                      className={`rounded-lg border p-3 ${
+                        detectedOS === 'windows'
+                          ? 'border-orange-500/35 bg-[#1C2029]'
+                          : 'border-[#2A2E39] bg-[#1A1D24]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F3F4F6]">
+                        <Monitor className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                        <span>{t.download.installGuideWinTitle}</span>
+                      </div>
+                      <p className="mt-1 text-[11px] leading-relaxed text-[#D1D5DB]">
+                        {t.download.installGuideWinSteps}
+                      </p>
+                    </div>
+
+                    <div
+                      className={`rounded-lg border p-3 ${
+                        detectedOS === 'mac'
+                          ? 'border-orange-500/35 bg-[#1C2029]'
+                          : 'border-[#2A2E39] bg-[#1A1D24]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F3F4F6]">
+                        <Laptop className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                        <span>{t.download.installGuideMacTitle}</span>
+                      </div>
+                      <p className="mt-1 text-[11px] leading-relaxed text-[#D1D5DB]">
+                        {t.download.installGuideMacSteps}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Globe, Menu, X, Zap } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 
@@ -25,19 +26,19 @@ export const Navbar: React.FC = () => {
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { href: '#features', label: t.nav.features },
-    { href: '#use-cases', label: t.nav.useCases },
-    { href: '#pricing', label: t.nav.pricing },
-    { href: '#faq', label: t.nav.faq },
-    { href: '#download', label: t.nav.download },
+    { href: '/#features', label: t.nav.features },
+    { href: '/#use-cases', label: t.nav.useCases },
+    { href: '/#pricing', label: t.nav.pricing },
+    { href: '/#faq', label: t.nav.faq },
+    { href: '/#download', label: t.nav.download },
   ];
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#2A2E39]/80 bg-[#0D0E11]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Brand */}
-        <a
-          href="#"
+        <Link
+          href="/"
           className="flex items-center gap-2.5 rounded-lg py-1 pr-2 transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
         >
           <Image
@@ -51,7 +52,7 @@ export const Navbar: React.FC = () => {
           <span className="text-sm font-bold tracking-tight text-[#F3F4F6]">
             Greta Studio
           </span>
-        </a>
+        </Link>
 
         {/* Navigation Links (Desktop) */}
         <nav className="hidden items-center gap-6 text-xs font-medium text-[#9CA3AF] md:flex">
@@ -80,7 +81,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           <a
-            href="#pricing"
+            href="/#pricing"
             className="inline-flex h-9 items-center gap-1.5 rounded-md bg-gradient-to-b from-orange-500 to-orange-600 px-3.5 text-xs font-semibold text-white shadow-sm shadow-orange-500/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:from-orange-400 hover:to-orange-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 active:scale-[0.97] sm:h-8"
           >
             <Zap className="h-3.5 w-3.5" />
