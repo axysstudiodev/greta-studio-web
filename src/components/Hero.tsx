@@ -25,9 +25,25 @@ export const Hero: React.FC = () => {
   const [splitPct, setSplitPct] = useState<number>(64);
   const [customLogoUrl, setCustomLogoUrl] = useState<string | null>(null);
   const [customSponsorUrls, setCustomSponsorUrls] = useState<string[]>([]);
+  const [isEarlyBirdActive, setIsEarlyBirdActive] = useState<boolean>(true);
 
   const logoInputRef = useRef<HTMLInputElement | null>(null);
   const sponsorsInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/pricing-status')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { isEarlyBirdActive?: boolean } | null) => {
+        if (active && typeof data?.isEarlyBirdActive === 'boolean') {
+          setIsEarlyBirdActive(data.isEarlyBirdActive);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -111,7 +127,9 @@ export const Hero: React.FC = () => {
               href="#pricing"
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#2A2E39] bg-[#15171C] px-6 text-sm font-semibold text-[#F3F4F6] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#3B4150] hover:bg-[#1E2128] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 active:scale-[0.97] sm:w-auto"
             >
-              <span>{t.hero.ctaSecondary}</span>
+              <span>
+                {isEarlyBirdActive ? t.hero.ctaSecondary : t.hero.ctaSecondaryRegular}
+              </span>
               <ArrowRight className="h-4 w-4 text-orange-400" />
             </a>
           </div>
