@@ -2,9 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   findLicenseByExternalOrderId,
   getCreemProductId,
+  insertCreemLicenseRecord,
   verifyCreemWebhookSignature,
 } from '@/lib/creem';
-import { insertCreemLicenseRecord } from '@/lib/creem';
+import { sendLicenseDeliveryEmail } from '@/lib/email';
 import { generateGretaLicenseKey } from '@/lib/licenseKeygen';
 
 interface CreemCheckoutObject {
@@ -79,15 +80,24 @@ export async function POST(request: NextRequest) {
 
   const { plan, maxSeats } = resolveMaxSeats(checkout);
   const licenseKey = generateGretaLicenseKey();
+  const customerName = checkout.customer?.name?.trim() || null;
 
   try {
     await insertCreemLicenseRecord({
       licenseKey,
       customerEmail,
-      customerName: checkout.customer?.name?.trim() || null,
+      customerName,
       externalOrderId,
       maxSeats,
       notes: `Creem ${plan.toUpperCase()} (${externalOrderId})`,
+    });
+
+    const emailResult = await sendLicenseDeliveryEmail({
+      toEmail: customerEmail,
+      customerName,
+      licenseKey,
+      plan,
+      maxSeats,
     });
 
     return NextResponse.json({
@@ -95,6 +105,7 @@ export async function POST(request: NextRequest) {
       license_key: licenseKey,
       plan,
       max_seats: maxSeats,
+      email_sent: emailResult.sent,
     });
   } catch (err) {
     console.error('Creem webhook license provisioning error:', err);
