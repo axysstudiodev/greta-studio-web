@@ -43,13 +43,15 @@ export function verifyCreemWebhookSignature(
   signatureHeader: string | null,
   webhookSecret = process.env.CREEM_WEBHOOK_SECRET || ''
 ): boolean {
-  if (!signatureHeader || !webhookSecret) return false;
+  const cleanSecret = webhookSecret.trim();
+  if (!signatureHeader || !cleanSecret) return false;
   const computed = crypto
-    .createHmac('sha256', webhookSecret)
+    .createHmac('sha256', cleanSecret)
     .update(rawBody, 'utf8')
     .digest('hex');
 
-  const sigBuf = Buffer.from(signatureHeader.trim().toLowerCase(), 'utf8');
+  const normalizedHeader = signatureHeader.trim().replace(/^sha256=/i, '').toLowerCase();
+  const sigBuf = Buffer.from(normalizedHeader, 'utf8');
   const expectedBuf = Buffer.from(computed.toLowerCase(), 'utf8');
   if (sigBuf.length !== expectedBuf.length) return false;
 

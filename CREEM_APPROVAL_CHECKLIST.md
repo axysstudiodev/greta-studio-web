@@ -36,19 +36,20 @@ Este checklist consolida todos los requisitos oficiales de **Creem Merchant of R
   - Conectar el botón de **Greta Studio Pro** al checkout link de Creem con el cupón de $10 USD pre-aplicado ($29).
   - Conectar el botón de **Greta Studio Pack** al checkout link de Creem ($69).
 
-- [x] **3.2 Endpoint Seguro de Webhook Creem (`/api/webhooks/creem`):**
-  - Crear `src/app/api/webhooks/creem/route.ts`.
+- [x] **3.2 Endpoint Seguro de Webhook Creem + Entrega por Correo (`/api/webhooks/creem` & `email.ts`):**
+  - Crear `src/app/api/webhooks/creem/route.ts` y `src/lib/email.ts`.
   - Verificar la firma criptográfica `creem-signature` usando HMAC-SHA256 con `CREEM_WEBHOOK_SECRET`.
   - Manejar el evento `checkout.completed`.
   - Generar la clave de licencia criptográfica `GRETA-XXXX-XXXX-CCCC`.
   - Insertar la licencia en la tabla `public.license_keys` de Supabase (`payment_source: 'creem'`, `max_seats: 2` o `5`).
+  - Enviar automáticamente el correo transaccional con la clave y enlaces de descarga vía **Resend**.
 
 - [x] **3.3 Página de Agradecimiento y Éxito (`/success`):**
   - Crear `src/app/success/page.tsx` con diseño Studio Dark.
   - Mostrar confirmación de compra, instrucciones para descargar la app y activar la licencia recibida por correo.
 
 - [ ] **3.4 Variables de Entorno en Producción (`.env.local` y Vercel):**
-  - Configurar `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`, `GRETA_KEYGEN_SECRET`, `NEXT_PUBLIC_SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`.
+  - Configurar `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`, `GRETA_KEYGEN_SECRET`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY` y `RESEND_FROM_EMAIL`.
 
 ---
 
