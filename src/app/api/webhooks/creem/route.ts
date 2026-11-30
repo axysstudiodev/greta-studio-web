@@ -14,7 +14,7 @@ interface CreemCheckoutObject {
   product?: { id?: string; name?: string };
   order?: { id?: string; amount?: number; currency?: string };
   customer?: { email?: string; name?: string };
-  metadata?: { plan?: string; max_seats?: number | string };
+  metadata?: { plan?: string; max_seats?: number | string; locale?: string };
 }
 
 interface CreemWebhookPayload {
@@ -79,6 +79,8 @@ export async function POST(request: NextRequest) {
   }
 
   const { plan, maxSeats } = resolveMaxSeats(checkout);
+  const locale: 'es' | 'en' =
+    checkout.metadata?.locale?.toLowerCase() === 'es' ? 'es' : 'en';
   const licenseKey = generateGretaLicenseKey();
   const customerName = checkout.customer?.name?.trim() || null;
 
@@ -98,6 +100,7 @@ export async function POST(request: NextRequest) {
       licenseKey,
       plan,
       maxSeats,
+      locale,
     });
 
     return NextResponse.json({
