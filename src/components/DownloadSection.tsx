@@ -1,7 +1,14 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { ChevronDown, Download, Laptop, Monitor, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  CheckCircle2,
+  ChevronDown,
+  Download,
+  Laptop,
+  Monitor,
+  ShieldCheck,
+} from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 
 type DetectedOS = 'windows' | 'mac' | null;
@@ -10,6 +17,8 @@ export const DownloadSection: React.FC = () => {
   const { t } = useI18n();
   const [detectedOS, setDetectedOS] = useState<DetectedOS>(null);
   const [isInstallGuideOpen, setIsInstallGuideOpen] = useState(false);
+  const [downloadingOS, setDownloadingOS] = useState<'windows' | 'mac' | null>(null);
+  const resetTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const ua = navigator.userAgent.toLowerCase();
@@ -18,7 +27,23 @@ export const DownloadSection: React.FC = () => {
     } else if (ua.includes('mac')) {
       setDetectedOS('mac');
     }
+    return () => {
+      if (resetTimerRef.current) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
   }, []);
+
+  const handleDownloadClick = (os: 'windows' | 'mac') => {
+    setDownloadingOS(os);
+    setIsInstallGuideOpen(true);
+    if (resetTimerRef.current) {
+      window.clearTimeout(resetTimerRef.current);
+    }
+    resetTimerRef.current = window.setTimeout(() => {
+      setDownloadingOS(null);
+    }, 4000);
+  };
 
   return (
     <section
@@ -40,10 +65,13 @@ export const DownloadSection: React.FC = () => {
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
               href="/api/download?platform=windows"
+              onClick={() => handleDownloadClick('windows')}
               className={`group relative flex items-center justify-between rounded-xl border p-4 text-left shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 active:scale-[0.98] ${
-                detectedOS === 'windows'
-                  ? 'border-orange-500/50 bg-[#222630] hover:border-orange-400'
-                  : 'border-[#2A2E39] bg-[#1E2128] hover:border-orange-500/40 hover:bg-[#242832]'
+                downloadingOS === 'windows'
+                  ? 'border-emerald-500/50 bg-[#1E2524]'
+                  : detectedOS === 'windows'
+                    ? 'border-orange-500/50 bg-[#222630] hover:border-orange-400'
+                    : 'border-[#2A2E39] bg-[#1E2128] hover:border-orange-500/40 hover:bg-[#242832]'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -53,9 +81,11 @@ export const DownloadSection: React.FC = () => {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold text-[#F3F4F6]">
-                      {t.download.windowsBtn}
+                      {downloadingOS === 'windows'
+                        ? t.download.startingDownload
+                        : t.download.windowsBtn}
                     </span>
-                    {detectedOS === 'windows' && (
+                    {detectedOS === 'windows' && downloadingOS !== 'windows' && (
                       <span className="rounded-full border border-orange-500/35 bg-orange-500/15 px-2 py-0.5 text-[9px] font-bold tracking-wide text-orange-300">
                         {t.download.recommendedBadge}
                       </span>
@@ -66,15 +96,22 @@ export const DownloadSection: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <Download className="h-4 w-4 shrink-0 text-[#9CA3AF] transition-colors group-hover:text-orange-400" />
+              {downloadingOS === 'windows' ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+              ) : (
+                <Download className="h-4 w-4 shrink-0 text-[#9CA3AF] transition-colors group-hover:text-orange-400" />
+              )}
             </a>
 
             <a
               href="/api/download?platform=mac"
+              onClick={() => handleDownloadClick('mac')}
               className={`group relative flex items-center justify-between rounded-xl border p-4 text-left shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 active:scale-[0.98] ${
-                detectedOS === 'mac'
-                  ? 'border-orange-500/50 bg-[#222630] hover:border-orange-400'
-                  : 'border-[#2A2E39] bg-[#1E2128] hover:border-orange-500/40 hover:bg-[#242832]'
+                downloadingOS === 'mac'
+                  ? 'border-emerald-500/50 bg-[#1E2524]'
+                  : detectedOS === 'mac'
+                    ? 'border-orange-500/50 bg-[#222630] hover:border-orange-400'
+                    : 'border-[#2A2E39] bg-[#1E2128] hover:border-orange-500/40 hover:bg-[#242832]'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -84,9 +121,11 @@ export const DownloadSection: React.FC = () => {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold text-[#F3F4F6]">
-                      {t.download.macBtn}
+                      {downloadingOS === 'mac'
+                        ? t.download.startingDownload
+                        : t.download.macBtn}
                     </span>
-                    {detectedOS === 'mac' && (
+                    {detectedOS === 'mac' && downloadingOS !== 'mac' && (
                       <span className="rounded-full border border-orange-500/35 bg-orange-500/15 px-2 py-0.5 text-[9px] font-bold tracking-wide text-orange-300">
                         {t.download.recommendedBadge}
                       </span>
@@ -97,7 +136,11 @@ export const DownloadSection: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <Download className="h-4 w-4 shrink-0 text-[#9CA3AF] transition-colors group-hover:text-orange-400" />
+              {downloadingOS === 'mac' ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+              ) : (
+                <Download className="h-4 w-4 shrink-0 text-[#9CA3AF] transition-colors group-hover:text-orange-400" />
+              )}
             </a>
           </div>
 

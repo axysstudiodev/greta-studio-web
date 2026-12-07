@@ -44,7 +44,7 @@ export const UseCases: React.FC = () => {
               {t.useCases.title}
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#9CA3AF]">
-              {t.hero.subtitle}
+              {t.useCases.subtitle}
             </p>
           </div>
 

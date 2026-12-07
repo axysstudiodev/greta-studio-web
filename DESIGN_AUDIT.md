@@ -63,15 +63,15 @@
 ---
 
 ### 🟣 FASE 4: Paridad i18n Estricta, `AppShowcase` Interactivo y Física del Menú Móvil
-- [ ] **4.1 Paridad i18n en `AppShowcase.tsx` y `Hero.tsx` (Cero textos hardcodeados):** Mover `"Res. Original · JPG 100%"` y todos los atributos `alt` de las imágenes de demostración en `Hero.tsx` y `AppShowcase.tsx` a `src/i18n/es.json` y `src/i18n/en.json`.
-- [ ] **4.2 Píldoras de Paso Interactivas + Pausa en Hover (`AppShowcase.tsx`):** Convertir las 3 píldoras de paso (*1. Arrastra*, *2. Ajusta*, *3. Exporta*) en botones interactivos para saltar a cualquier fase al instante y pausar el temporizador automático cuando el usuario pase el cursor sobre el showcase.
-- [ ] **4.3 Transición Física del Menú Móvil (`Navbar.tsx`):** Reemplazar el montaje condicional `{isMobileMenuOpen && <nav>}` por una transición suave CSS Grid (`grid-rows-[0fr]` a `grid-rows-[1fr]` + `opacity`) en `180ms cubic-bezier(0.16, 1, 0.3, 1)`.
-- [ ] **4.4 Contraste WCAG AA en Píldoras Inactivas (`AppShowcase.tsx`):** Elevar `text-[#6B7280]` sobre `bg-[#15171C]` a `text-[#9CA3AF]` para cumplir con el ratio `≥ 4.5:1`.
-- [ ] **4.5 Respeto a `prefers-reduced-motion` en Timers JS (`AppShowcase.tsx`):** Detectar `window.matchMedia('(prefers-reduced-motion: reduce)')` para desactivar el cambio automático de fases y dejar fija la vista interactiva por clic.
+- [x] **4.1 Paridad i18n en `AppShowcase.tsx` y `Hero.tsx` (Cero textos hardcodeados):** Mover `"Res. Original · JPG 100%"` y todos los atributos `alt` de las imágenes de demostración en `Hero.tsx` y `AppShowcase.tsx` a `src/i18n/es.json` y `src/i18n/en.json`.
+- [x] **4.2 Píldoras de Paso Interactivas + Pausa en Hover (`AppShowcase.tsx`):** Convertir las 3 píldoras de paso (*1. Arrastra*, *2. Ajusta*, *3. Exporta*) en botones interactivos para saltar a cualquier fase al instante y pausar el temporizador automático cuando el usuario pase el cursor sobre el showcase.
+- [x] **4.3 Transición Física del Menú Móvil (`Navbar.tsx`):** Reemplazar el montaje condicional `{isMobileMenuOpen && <nav>}` por una transición suave CSS Grid (`grid-rows-[0fr]` a `grid-rows-[1fr]` + `opacity`) en `180ms cubic-bezier(0.16, 1, 0.3, 1)`.
+- [x] **4.4 Contraste WCAG AA en Píldoras Inactivas (`AppShowcase.tsx`):** Elevar `text-[#6B7280]` sobre `bg-[#15171C]` a `text-[#9CA3AF]` para cumplir con el ratio `≥ 4.5:1`.
+- [x] **4.5 Respeto a `prefers-reduced-motion` en Timers JS (`AppShowcase.tsx`):** Detectar `window.matchMedia('(prefers-reduced-motion: reduce)')` para desactivar el cambio automático de fases y dejar fija la vista interactiva por clic.
 
 ---
 
 ### 🔵 FASE 5: Micro-Interacción del Comparador (`Hero.tsx`), Copy Editorial y Feedback de Descarga
-- [ ] **5.1 Respuesta Física y Anillo de Foco en el Handle del Slider (`Hero.tsx`):** Vincular el `<input type="range" className="peer ...">` con el círculo divisor para activar `peer-hover:scale-110`, `peer-active:scale-95` y `peer-focus-visible:ring-2 peer-focus-visible:ring-orange-400` en `150ms cubic-bezier(0.16, 1, 0.3, 1)`.
-- [ ] **5.2 Subtítulo Editorial Propio en `UseCases.tsx`:** Añadir la llave `useCases.subtitle` en `es.json` y `en.json` para que la sección de Casos de Uso no repita el subtítulo principal del Hero.
-- [ ] **5.3 Feedback Visual al Iniciar Descarga (`DownloadSection.tsx`):** Mostrar estado visual inmediato (*"Iniciando descarga..."* / *"Starting download..."*) con ícono de confirmación durante unos segundos al hacer clic en los botones de Windows (`.exe`) o macOS (`.dmg`).
+- [x] **5.1 Respuesta Física y Anillo de Foco en el Handle del Slider (`Hero.tsx`):** Vincular el `<input type="range" className="peer ...">` con el círculo divisor para activar `peer-hover:scale-110`, `peer-active:scale-95` y `peer-focus-visible:ring-2 peer-focus-visible:ring-orange-400` en `150ms cubic-bezier(0.16, 1, 0.3, 1)`.
+- [x] **5.2 Subtítulo Editorial Propio en `UseCases.tsx`:** Añadir la llave `useCases.subtitle` en `es.json` y `en.json` para que la sección de Casos de Uso no repita el subtítulo principal del Hero.
+- [x] **5.3 Feedback Visual al Iniciar Descarga (`DownloadSection.tsx`):** Mostrar estado visual inmediato (*"Iniciando descarga..."* / *"Starting download..."*) con ícono de confirmación durante unos segundos al hacer clic en los botones de Windows (`.exe`) o macOS (`.dmg`).

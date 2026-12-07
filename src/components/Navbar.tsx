@@ -108,26 +108,36 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {isMobileMenuOpen && (
-        <nav
-          id="mobile-nav"
-          className="border-t border-[#2A2E39] bg-[#0D0E11]/95 px-4 py-3 backdrop-blur-md md:hidden"
-        >
-          <div className="flex flex-col space-y-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D1D5DB] transition-colors duration-150 hover:bg-[#15171C] hover:text-[#F3F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-      )}
+      {/* Mobile Navigation Drawer (Smooth CSS Grid 180ms cubic-bezier) */}
+      <div
+        aria-hidden={!isMobileMenuOpen}
+        className={`grid transition-[grid-template-rows,opacity] duration-[180ms] ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+          isMobileMenuOpen
+            ? 'grid-rows-[1fr] border-t border-[#2A2E39] opacity-100'
+            : 'pointer-events-none grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <nav
+            id="mobile-nav"
+            className="bg-[#0D0E11]/95 px-4 py-3 backdrop-blur-md"
+          >
+            <div className="flex flex-col space-y-1">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  tabIndex={isMobileMenuOpen ? 0 : -1}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D1D5DB] transition-colors duration-150 hover:bg-[#15171C] hover:text-[#F3F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+        </div>
+      </div>
     </header>
   );
 };

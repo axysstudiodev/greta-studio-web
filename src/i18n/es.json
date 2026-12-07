@@ -38,7 +38,11 @@
     "workflowLabel": "EL ÚLTIMO PASO ANTES DE ENTREGAR",
     "workflowDragFolders": "Arrastra carpetas completas",
     "workflowFormats": "JPG · PNG · WEBP",
-    "workflowQuality": "Calidad Original 100%"
+    "workflowQuality": "Calidad Original 100%",
+    "samplePhotoAlt": "Fotografía deportiva de muestra en Greta Studio",
+    "signatureAlt": "Firma de Greta Studio",
+    "watermarkAlt": "Marca de agua de Greta Studio",
+    "sponsorLogoAlt": "Logo de patrocinador {index}"
   },
   "showcase": {
     "eyebrow": "GRETA STUDIO POR DENTRO",
@@ -58,6 +62,7 @@
       "savePresetBtn": "+ Guardar Nuevo",
       "presetActive": "Watermark",
       "exportLabel": "EXPORTACIÓN",
+      "exportMeta": "Res. Original · JPG 100%",
       "qualityWeb": "Web",
       "qualityOriginal": "Original",
       "subfolderValue": "Subcarpeta (/Greta_Out)",
@@ -89,7 +94,11 @@
       "marginYLabel": "Margen Y",
       "autoSwitchLabel": "Auto-Cambiar Logo Claro/O...",
       "exportingTitle": "Exportando Lote...",
-      "exportedDone": "Lote exportado"
+      "exportedDone": "Lote exportado",
+      "workspacePhotoAlt": "Vista previa del espacio de trabajo en Greta Studio",
+      "signatureAlt": "Firma de Greta Studio",
+      "horizontalPhotoAlt": "Foto horizontal de muestra",
+      "verticalPhotoAlt": "Foto vertical de muestra"
     }
   },
   "bento": {
@@ -131,6 +140,7 @@
   "useCases": {
     "eyebrow": "HECHO PARA CADA DISPARO",
     "title": "¿Quién usa Greta Studio?",
+    "subtitle": "Desde coberturas deportivas a pie de pista y adelantos de boda hasta agencias con varios fotógrafos, Greta Studio se adapta al ritmo del trabajo real.",
     "items": {
       "sports": {
         "tag": "DEPORTES Y MARATONES",
@@ -237,6 +247,7 @@
     "macBtn": "Descargar para macOS",
     "macMeta": "Instalador Universal (.dmg · M1–M4 e Intel)",
     "recommendedBadge": "Recomendado para tu equipo",
+    "startingDownload": "Iniciando descarga...",
     "installGuideToggle": "¿Primera vez instalando? Cómo abrir en Windows SmartScreen y macOS Gatekeeper",
     "installGuideIntro": "Greta Studio es un lanzamiento independiente reciente en proceso de reputación de certificados del sistema. Los instaladores de gretastudio.app son 100% verificados y offline:",
     "installGuideWinTitle": "Windows 10 / 11",

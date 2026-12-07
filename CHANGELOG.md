@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Design Audit Phases 4 & 5 — Strict i18n Parity, Interactive Showcase & Micro-Interactions (`GRETA-24`):**
+  - **Phase 4 (`AppShowcase.tsx`, `Hero.tsx`, `Navbar.tsx`):** Localized all remaining hardcoded strings (`showcase.app.exportMeta`) and image `alt` attributes across `Hero.tsx` and `AppShowcase.tsx` in `en.json` and `es.json`; converted the 3 step pills in `AppShowcase.tsx` into tactile interactive buttons (`min-h-9`, `aria-pressed`, `text-[#9CA3AF]` WCAG AA contrast) with hover pause and `prefers-reduced-motion` JS timer awareness; added a compact mobile summary strip (`md:hidden`) for active Light/Dark logo and 9-point anchor state; and upgraded the mobile drawer in `Navbar.tsx` to a smooth CSS Grid `0fr -> 1fr` transition (`180ms cubic-bezier(0.16, 1, 0.3, 1)`).
+  - **Phase 5 (`Hero.tsx`, `UseCases.tsx`, `DownloadSection.tsx`):** Coupled the Hero comparison `<input type="range" className="peer">` with the divider handle for `peer-hover:scale-110`, `peer-active:scale-95`, and `peer-focus-visible` ring feedback (`150ms cubic-bezier(0.16, 1, 0.3, 1)`); added a dedicated editorial `useCases.subtitle` in `en.json` and `es.json`; and added immediate download confirmation feedback (`startingDownload` + auto-expanding first-time OS install guide) in `DownloadSection.tsx`.
+- **Creem Merchant of Record Checkout, Automated Licensing Webhook & Legal Compliance (`GRETA-23`):**
+  - Added bilingual `/terms` and `/privacy` routes (`LegalDocumentView.tsx`), support contact (`support@gretastudio.app`) and legal links in `Footer.tsx`, and first-time Windows SmartScreen / macOS Gatekeeper installation guidance in `DownloadSection.tsx` and `FAQ.tsx`.
+  - Added `/api/checkout`, `/api/pricing-status`, `/api/license-lookup`, and `/api/webhooks/creem` with constant-time HMAC-SHA256 `creem-signature` verification, idempotent `GRETA-XXXX-XXXX-CCCC` license key provisioning in Supabase, live 100-spot `GRETAOPENING` early-bird pricing sync across `Hero.tsx` and `Pricing.tsx`, post-checkout `/success` confirmation page, and bilingual transactional license delivery emails via Resend (`src/lib/email.ts`).
 - **Design Audit Phase 3 — CRO, OS Detection & Technical SEO (`GRETA-21`):**
   - Added client-side OS detection in `DownloadSection.tsx` to highlight the matching Windows or macOS installer with a localized *"Recommended for your device"* badge.
   - Added localized trust & instant-delivery note in `Pricing.tsx`.
