@@ -24,7 +24,7 @@ Este checklist consolida todos los requisitos oficiales de **Creem Merchant of R
 
 ## 🌐 2. Infraestructura y Dominio Oficial
 
-- [ ] **2.1 Despliegue en Vercel con Dominio Propio:**
+- [x] **2.1 Despliegue en Vercel con Dominio Propio:**
   - Desplegar la rama o build de producción en Vercel.
   - Conectar el dominio personalizado (`gretastudio.app`) y verificar SSL activo (Creem rechaza dominios temporales `.vercel.app`).
 
@@ -48,14 +48,14 @@ Este checklist consolida todos los requisitos oficiales de **Creem Merchant of R
   - Crear `src/app/success/page.tsx` con diseño Studio Dark.
   - Mostrar confirmación de compra, instrucciones para descargar la app y activar la licencia recibida por correo.
 
-- [ ] **3.4 Variables de Entorno en Producción (`.env.local` y Vercel):**
+- [x] **3.4 Variables de Entorno en Producción (`.env.local` y Vercel):**
   - Configurar `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`, `GRETA_KEYGEN_SECRET`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY` y `RESEND_FROM_EMAIL`.
 
 ---
 
 ## 🚀 4. Envío a Revisión Final en Creem
 
-- [ ] **4.1 Verificación de Enlaces Vivos:**
+- [x] **4.1 Verificación de Enlaces Vivos:**
   - Probar que los botones de la web abran el checkout de Creem sin errores 404 ni redirecciones rotas.
-- [ ] **4.2 Enviar Formulario de Aprobación en Creem Dashboard:**
+- [x] **4.2 Enviar Formulario de Aprobación en Creem Dashboard:**
   - Enviar la solicitud con la URL `https://gretastudio.app` una vez que todo el checklist esté completado.

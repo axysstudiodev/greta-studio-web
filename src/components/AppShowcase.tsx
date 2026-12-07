@@ -40,7 +40,26 @@ export const AppShowcase: React.FC = () => {
   const [phase, setPhase] = useState<ShowcasePhase>(0);
   const [exportPct, setExportPct] = useState(0);
   const [scale, setScale] = useState(1);
+  const [isHovered, setIsHovered] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  // Respect OS `prefers-reduced-motion` in JS auto-play timers
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const applyPreference = (matches: boolean) => {
+      setPrefersReducedMotion(matches);
+      if (matches) {
+        setPhase((prev) => (prev === 0 ? 1 : prev));
+      }
+    };
+
+    applyPreference(mq.matches);
+    const handler = (e: MediaQueryListEvent) => applyPreference(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
 
   // Proportionally scale the 1088x660 desktop replica like a responsive video
   useEffect(() => {
@@ -61,6 +80,10 @@ export const AppShowcase: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
+    // Allow phase 3 (export animation) to transition cleanly into phase 4 (done) even while hovered
+    if (isHovered && phase !== 3) return;
+
     const durations: Record<ShowcasePhase, number> = {
       0: 1900,
       1: 2300,
@@ -74,15 +97,18 @@ export const AppShowcase: React.FC = () => {
     }, durations[phase]);
 
     return () => window.clearTimeout(timer);
-  }, [phase]);
+  }, [phase, isHovered, prefersReducedMotion]);
 
   useEffect(() => {
     if (phase < 3) {
       setExportPct(0);
       return;
     }
-    if (phase === 4) {
+    if (phase === 4 || prefersReducedMotion) {
       setExportPct(100);
+      if (prefersReducedMotion && phase === 3) {
+        setPhase(4);
+      }
       return;
     }
 
@@ -100,7 +126,17 @@ export const AppShowcase: React.FC = () => {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [phase]);
+  }, [phase, prefersReducedMotion]);
+
+  const handleSelectStep = (stepIdx: number) => {
+    if (stepIdx === 0) {
+      setPhase(0);
+    } else if (stepIdx === 1) {
+      setPhase((prev) => (prev === 1 ? 2 : 1));
+    } else {
+      setPhase(prefersReducedMotion ? 4 : 3);
+    }
+  };
 
   const activeStepPill = phase === 0 ? 0 : phase === 1 || phase === 2 ? 1 : 2;
   const isVerticalPhoto = phase === 2;
@@ -113,8 +149,12 @@ export const AppShowcase: React.FC = () => {
 
   return (
     <section className="border-t border-[#2A2E39]/70 bg-[#101217]/80 py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Header + Non-Interactive Step Progress Pills */}
+      <div
+        className="mx-auto max-w-6xl px-4 sm:px-6"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        {/* Header + Interactive Step Progress Pills */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="text-[11px] font-bold tracking-widest text-orange-400">
@@ -128,10 +168,7 @@ export const AppShowcase: React.FC = () => {
             </p>
           </div>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none flex flex-wrap items-center gap-2 select-none"
-          >
+          <div className="flex flex-wrap items-center gap-2">
             {[
               { idx: 0, label: t.showcase.steps.drop },
               { idx: 1, label: t.showcase.steps.style },
@@ -139,29 +176,71 @@ export const AppShowcase: React.FC = () => {
             ].map((step) => {
               const isActive = activeStepPill === step.idx;
               return (
-                <span
+                <button
                   key={step.idx}
-                  className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all duration-200 ${
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => handleSelectStep(step.idx)}
+                  className={`inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 active:scale-[0.97] ${
                     isActive
-                      ? 'border-orange-500/45 bg-orange-500/15 text-orange-300'
-                      : 'border-[#2A2E39] bg-[#15171C] text-[#6B7280]'
+                      ? 'border-orange-500/50 bg-orange-500/15 text-orange-300 shadow-sm shadow-orange-500/10'
+                      : 'border-[#2A2E39] bg-[#15171C] text-[#9CA3AF] hover:border-[#3B4150] hover:bg-[#1E2128] hover:text-[#F3F4F6]'
                   }`}
                 >
                   {step.label}
-                </span>
+                </button>
               );
             })}
+          </div>
+        </div>
+
+        {/* Mobile Context Strip: Active Auto-Contrast Logo + 9-Point Anchor */}
+        <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[#2A2E39] bg-[#15171C] px-3.5 py-2.5 md:hidden">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#D1D5DB]">
+            {isVerticalPhoto ? (
+              <Moon className="h-3.5 w-3.5 shrink-0 text-orange-400" aria-hidden="true" />
+            ) : (
+              <Sun className="h-3.5 w-3.5 shrink-0 text-orange-400" aria-hidden="true" />
+            )}
+            <span>
+              {isVerticalPhoto ? t.showcase.app.darkLogo : t.showcase.app.lightLogo}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-medium text-orange-300">
+              {isVerticalPhoto
+                ? t.showcase.app.anchorBottomRight
+                : t.showcase.app.anchorBottomLeft}
+            </span>
+            <div
+              aria-hidden="true"
+              className="grid grid-cols-3 gap-0.5 rounded border border-[#2A2E39] bg-[#0D0E11] p-1"
+            >
+              {Array.from({ length: 9 }).map((_, idx) => {
+                const activeAnchorIdx = isVerticalPhoto ? 8 : 6;
+                const isActiveAnchor = idx === activeAnchorIdx;
+                return (
+                  <span
+                    key={idx}
+                    className={`h-1.5 w-1.5 rounded-full transition-colors duration-150 ${
+                      isActiveAnchor ? 'bg-orange-400' : 'bg-[#4B5563]'
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
 
         {/* Video-like Proportional Desktop Frame Wrapper */}
         <div
           ref={containerRef}
-          className="pointer-events-none relative mt-10 w-full select-none overflow-hidden rounded-xl border border-[#2A2E39] bg-[#0D0E11] shadow-2xl shadow-black/85"
+          className="relative mt-4 w-full select-none overflow-hidden rounded-xl border border-[#2A2E39] bg-[#0D0E11] shadow-2xl shadow-black/85 md:mt-10"
           style={{ height: Math.round(DESKTOP_HEIGHT * scale) }}
         >
           <div
-            className="flex flex-col overflow-hidden bg-[#0D0E11]"
+            className="pointer-events-none flex flex-col overflow-hidden bg-[#0D0E11]"
             style={{
               width: DESKTOP_WIDTH,
               height: DESKTOP_HEIGHT,
@@ -280,7 +359,7 @@ export const AppShowcase: React.FC = () => {
                     <span className="font-semibold tracking-wider text-[#9CA3AF]">
                       {t.showcase.app.exportLabel}
                     </span>
-                    <span className="text-[#9CA3AF]">Res. Original · JPG 100%</span>
+                    <span className="text-[#9CA3AF]">{t.showcase.app.exportMeta}</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-1 rounded-lg border border-[#2A2E39] bg-[#0D0E11] p-0.5 text-[10px] font-medium">
@@ -376,7 +455,7 @@ export const AppShowcase: React.FC = () => {
                               ? '/images/bento-portrait-sample.jpg'
                               : '/images/hero-sport-sample.jpg'
                           }
-                          alt="Greta Studio Live Workspace"
+                          alt={t.showcase.app.workspacePhotoAlt}
                           fill
                           className="object-cover object-top"
                         />
@@ -397,7 +476,7 @@ export const AppShowcase: React.FC = () => {
                                 ? '/images/gretastudio_dark.svg'
                                 : '/images/gretastudio_light.svg'
                             }
-                            alt="Greta Signature"
+                            alt={t.showcase.app.signatureAlt}
                             width={96}
                             height={26}
                             className={`w-auto object-contain transition-all duration-300 ${
@@ -530,7 +609,7 @@ export const AppShowcase: React.FC = () => {
                           <div className="relative h-6 w-9 overflow-hidden rounded-xs">
                             <Image
                               src="/images/hero-sport-sample.jpg"
-                              alt="Horizontal photo"
+                              alt={t.showcase.app.horizontalPhotoAlt}
                               fill
                               className="object-cover"
                             />
@@ -550,7 +629,7 @@ export const AppShowcase: React.FC = () => {
                           <div className="relative h-6 w-4.5 overflow-hidden rounded-xs">
                             <Image
                               src="/images/bento-portrait-sample.jpg"
-                              alt="Vertical photo"
+                              alt={t.showcase.app.verticalPhotoAlt}
                               fill
                               className="object-cover object-top"
                             />
@@ -624,7 +703,7 @@ export const AppShowcase: React.FC = () => {
                         >
                           <Image
                             src="/images/gretastudio_light.svg"
-                            alt="Light"
+                            alt={t.showcase.app.lightLogo}
                             width={72}
                             height={22}
                             className="h-5 w-auto max-w-[85%] object-contain"
@@ -655,7 +734,7 @@ export const AppShowcase: React.FC = () => {
                         >
                           <Image
                             src="/images/gretastudio_dark.svg"
-                            alt="Dark"
+                            alt={t.showcase.app.darkLogo}
                             width={72}
                             height={22}
                             className="h-5 w-auto max-w-[85%] object-contain"

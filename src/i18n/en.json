@@ -38,7 +38,11 @@
     "workflowLabel": "THE FINAL STEP BEFORE DELIVERY",
     "workflowDragFolders": "Drag full folders",
     "workflowFormats": "JPG · PNG · WEBP",
-    "workflowQuality": "100% Original Quality"
+    "workflowQuality": "100% Original Quality",
+    "samplePhotoAlt": "Greta Studio sample action photograph",
+    "signatureAlt": "Greta Studio signature",
+    "watermarkAlt": "Greta Studio watermark",
+    "sponsorLogoAlt": "Sponsor logo {index}"
   },
   "showcase": {
     "eyebrow": "INSIDE GRETA STUDIO",
@@ -58,6 +62,7 @@
       "savePresetBtn": "+ Save New",
       "presetActive": "Watermark",
       "exportLabel": "EXPORT",
+      "exportMeta": "Original Res · JPG 100%",
       "qualityWeb": "Web",
       "qualityOriginal": "Original",
       "subfolderValue": "Subfolder (/Greta_Out)",
@@ -89,7 +94,11 @@
       "marginYLabel": "Margin Y",
       "autoSwitchLabel": "Auto-Switch Light/Dark",
       "exportingTitle": "Exporting Batch...",
-      "exportedDone": "Batch exported"
+      "exportedDone": "Batch exported",
+      "workspacePhotoAlt": "Greta Studio live workspace preview",
+      "signatureAlt": "Greta Studio signature",
+      "horizontalPhotoAlt": "Horizontal sample photo",
+      "verticalPhotoAlt": "Vertical sample photo"
     }
   },
   "bento": {
@@ -131,6 +140,7 @@
   "useCases": {
     "eyebrow": "BUILT FOR EVERY SHUTTER",
     "title": "Who uses Greta Studio?",
+    "subtitle": "From sideline sports coverage and wedding sneak peeks to multi-photographer agencies, Greta Studio adapts to the pace of real assignments.",
     "items": {
       "sports": {
         "tag": "SPORTS & MARATHONS",
@@ -237,6 +247,7 @@
     "macBtn": "Download for macOS",
     "macMeta": "Universal Installer (.dmg · M1–M4 & Intel)",
     "recommendedBadge": "Recommended for your device",
+    "startingDownload": "Starting download...",
     "installGuideToggle": "First time installing? How to open on Windows SmartScreen & macOS Gatekeeper",
     "installGuideIntro": "Greta Studio is a newly launched independent release completing OS certificate reputation. Official installers from gretastudio.app are 100% verified and offline:",
     "installGuideWinTitle": "Windows 10 / 11",

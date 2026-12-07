@@ -246,7 +246,7 @@ export const Hero: React.FC = () => {
             {/* Base Real Photograph */}
             <Image
               src="/images/hero-sport-sample.jpg"
-              alt="Greta Studio sample action photograph"
+              alt={t.hero.samplePhotoAlt}
               fill
               className="object-cover"
               priority
@@ -262,7 +262,7 @@ export const Hero: React.FC = () => {
                 <div className="absolute bottom-5 left-5 flex items-center rounded-lg bg-black/20 px-2.5 py-1 backdrop-blur-[2px] sm:bottom-7 sm:left-7">
                   <img
                     src={activeLogoSrc}
-                    alt="Greta Studio Signature"
+                    alt={t.hero.signatureAlt}
                     className="h-7 w-auto max-w-[160px] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:h-9 sm:max-w-[200px]"
                   />
                 </div>
@@ -278,7 +278,7 @@ export const Hero: React.FC = () => {
                       >
                         <img
                           src={activeLogoSrc}
-                          alt="Greta Studio Watermark"
+                          alt={t.hero.watermarkAlt}
                           className="h-5 w-auto max-w-[110px] object-contain drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] sm:h-7 sm:max-w-[130px]"
                         />
                       </div>
@@ -300,7 +300,7 @@ export const Hero: React.FC = () => {
                         <img
                           key={`${src}-${idx}`}
                           src={src}
-                          alt={`Sponsor logo ${idx + 1}`}
+                          alt={t.hero.sponsorLogoAlt.replace('{index}', String(idx + 1))}
                           className="h-4 w-auto max-w-[90px] object-contain opacity-90 sm:h-6 sm:max-w-[120px]"
                         />
                       ))
@@ -330,18 +330,7 @@ export const Hero: React.FC = () => {
               </span>
             </div>
 
-            {/* Vertical Divider Handle (clamped so the 32px handle never clips at 0% / 100%) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-orange-400/90 shadow-[0_0_12px_rgba(249,115,22,0.8)]"
-              style={{ left: `clamp(16px, ${splitPct}%, calc(100% - 16px))` }}
-            >
-              <div className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-orange-300/70 bg-[#0D0E11]/95 text-orange-400 shadow-lg">
-                <MoveHorizontal className="h-4 w-4" />
-              </div>
-            </div>
-
-            {/* Accessible Invisible Range Control (0 to 100%) */}
+            {/* Accessible Invisible Range Control (0 to 100% — placed before handle for CSS `peer-*` physics) */}
             <input
               type="range"
               min={0}
@@ -349,8 +338,24 @@ export const Hero: React.FC = () => {
               value={splitPct}
               aria-label={t.hero.dragHint}
               onChange={(e) => setSplitPct(Number(e.target.value))}
-              className="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
+              className="peer absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
             />
+
+            {/* Vertical Divider Line (clamped so the 32px handle never clips at 0% / 100%) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 z-20 w-0.5 -translate-x-1/2 bg-orange-400/90 shadow-[0_0_12px_rgba(249,115,22,0.8)]"
+              style={{ left: `clamp(16px, ${splitPct}%, calc(100% - 16px))` }}
+            />
+
+            {/* Tactile Handle Knob with `peer-hover`, `peer-active` & `peer-focus-visible` feedback */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 z-20 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-orange-300/70 bg-[#0D0E11]/95 text-orange-400 shadow-lg transition-[transform,scale,box-shadow,border-color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] peer-hover:scale-110 peer-hover:border-orange-300 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-400 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0D0E11] peer-active:scale-95"
+              style={{ left: `clamp(16px, ${splitPct}%, calc(100% - 16px))` }}
+            >
+              <MoveHorizontal className="h-4 w-4" />
+            </div>
 
             {/* Top-Center Offline & Drag Hint (compact on mobile, full on md+) */}
             <div className="pointer-events-none absolute top-3.5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-md border border-white/10 bg-[#0D0E11]/85 px-2.5 py-1 text-[10px] font-medium whitespace-nowrap text-[#D1D5DB] backdrop-blur-xs">
