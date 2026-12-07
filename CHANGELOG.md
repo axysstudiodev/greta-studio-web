@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 ### Added
 - **Design Audit Phases 4 & 5 — Strict i18n Parity, Interactive Showcase & Micro-Interactions (`GRETA-24`):**
   - **Phase 4 (`AppShowcase.tsx`, `Hero.tsx`, `Navbar.tsx`):** Localized all remaining hardcoded strings (`showcase.app.exportMeta`) and image `alt` attributes across `Hero.tsx` and `AppShowcase.tsx` in `en.json` and `es.json`; converted the 3 step pills in `AppShowcase.tsx` into tactile interactive buttons (`min-h-9`, `aria-pressed`, `text-[#9CA3AF]` WCAG AA contrast) with hover pause and `prefers-reduced-motion` JS timer awareness; added a compact mobile summary strip (`md:hidden`) for active Light/Dark logo and 9-point anchor state; and upgraded the mobile drawer in `Navbar.tsx` to a smooth CSS Grid `0fr -> 1fr` transition (`180ms cubic-bezier(0.16, 1, 0.3, 1)`).
