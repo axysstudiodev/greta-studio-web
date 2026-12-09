@@ -21,6 +21,9 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({ docType })
   const { locale, t } = useI18n();
   const doc = docType === 'terms' ? t.legal.terms : t.legal.privacy;
   const sections = doc.sections as LegalSectionItem[];
+  const homeHref = locale === 'es' ? '/es' : '/';
+  const termsHref = locale === 'es' ? '/es/terms' : '/terms';
+  const privacyHref = locale === 'es' ? '/es/privacy' : '/privacy';
 
   useEffect(() => {
     document.title = `${doc.title} — Greta Studio`;
@@ -35,7 +38,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({ docType })
           {/* Top Navigation Row: Back Home + Legal Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
-              href="/"
+              href={homeHref}
               className="group inline-flex h-9 items-center gap-2 rounded-lg border border-[#2A2E39] bg-[#15171C] px-3 text-xs font-medium text-[#D1D5DB] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#3B4150] hover:bg-[#1E2128] hover:text-[#F3F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 active:scale-[0.97]"
             >
               <ArrowLeft
@@ -47,7 +50,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({ docType })
 
             <div className="inline-flex items-center rounded-lg border border-[#2A2E39] bg-[#15171C] p-1">
               <Link
-                href="/terms"
+                href={termsHref}
                 aria-current={docType === 'terms' ? 'page' : undefined}
                 className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 active:scale-[0.97] ${
                   docType === 'terms'
@@ -59,7 +62,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({ docType })
                 <span>{t.footer.termsLink}</span>
               </Link>
               <Link
-                href="/privacy"
+                href={privacyHref}
                 aria-current={docType === 'privacy' ? 'page' : undefined}
                 className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 active:scale-[0.97] ${
                   docType === 'privacy'

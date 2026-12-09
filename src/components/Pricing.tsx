@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Gift, Loader2, Sparkles, Users, Zap } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
+import { trackEvent } from '@/lib/analytics';
 
 interface PricingStatusResponse {
   isEarlyBirdActive: boolean;
@@ -138,7 +139,14 @@ export const Pricing: React.FC = () => {
 
             <a
               href={`/api/checkout?plan=pro&locale=${locale}`}
-              onClick={() => setLoadingPlan('pro')}
+              onClick={() => {
+                setLoadingPlan('pro');
+                trackEvent('begin_checkout', {
+                  plan: 'pro',
+                  locale,
+                  earlyBird: pricingStatus.isEarlyBirdActive,
+                });
+              }}
               aria-busy={loadingPlan === 'pro'}
               className="mt-8 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-orange-500 to-orange-600 text-xs font-semibold text-white shadow-md shadow-orange-500/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:from-orange-400 hover:to-orange-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 active:scale-[0.97]"
             >
@@ -184,7 +192,10 @@ export const Pricing: React.FC = () => {
 
             <a
               href={`/api/checkout?plan=studio&locale=${locale}`}
-              onClick={() => setLoadingPlan('studio')}
+              onClick={() => {
+                setLoadingPlan('studio');
+                trackEvent('begin_checkout', { plan: 'studio', locale });
+              }}
               aria-busy={loadingPlan === 'studio'}
               className="mt-8 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#2A2E39] bg-[#1E2128] text-xs font-semibold text-[#F3F4F6] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#3B4150] hover:bg-[#272B35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 active:scale-[0.97]"
             >

@@ -375,7 +375,7 @@
           "bullets": [
             "Order & Billing Information (via Creem): When you purchase a license, our Merchant of Record, Creem (creem.io), collects your name, email address, billing country, and payment details to complete the transaction, calculate taxes, and send your receipt. We never see or store your credit card numbers.",
             "License Seat Verification Data: When you activate or silently renew a Pro or Studio license online, Greta Studio transmits your license key, a one-way cryptographic SHA-256 hardware identifier, operating system family (Windows or macOS), generic device name, and app version (e.g., v1.6.0) to enforce seat limits and sign your 30-day offline lease.",
-            "Update Checks & Language Preference: On startup, the desktop app checks our public release manifest to notify you of updates and verify minimum security versions. On gretastudio.app, we store only your chosen UI language (EN/ES) in local browser storage without third-party advertising cookies."
+            "Update Checks, Language Preference & Cookie-Free Web Analytics: On startup, the desktop app checks our public release manifest to notify you of updates and verify minimum security versions. On gretastudio.app, we store your chosen UI language (EN/ES) in local browser storage and use privacy-first, cookie-free web analytics (Umami) to measure anonymous aggregate page views and download/checkout clicks—without personal identifiers, cross-site tracking, or third-party advertising cookies."
           ]
         },
         {

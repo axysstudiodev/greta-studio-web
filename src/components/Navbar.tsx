@@ -25,12 +25,15 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMobileMenuOpen]);
 
+  const homeHref = locale === 'es' ? '/es' : '/';
+  const anchorBase = locale === 'es' ? '/es' : '/';
+
   const navLinks = [
-    { href: '/#features', label: t.nav.features },
-    { href: '/#use-cases', label: t.nav.useCases },
-    { href: '/#pricing', label: t.nav.pricing },
-    { href: '/#faq', label: t.nav.faq },
-    { href: '/#download', label: t.nav.download },
+    { href: `${anchorBase}#features`, label: t.nav.features },
+    { href: `${anchorBase}#use-cases`, label: t.nav.useCases },
+    { href: `${anchorBase}#pricing`, label: t.nav.pricing },
+    { href: `${anchorBase}#faq`, label: t.nav.faq },
+    { href: `${anchorBase}#download`, label: t.nav.download },
   ];
 
   return (
@@ -38,7 +41,7 @@ export const Navbar: React.FC = () => {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Brand */}
         <Link
-          href="/"
+          href={homeHref}
           className="flex items-center gap-2.5 rounded-lg py-1 pr-2 transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
         >
           <Image
@@ -81,7 +84,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           <a
-            href="/#pricing"
+            href={`${anchorBase}#pricing`}
             className="inline-flex h-9 items-center gap-1.5 rounded-md bg-gradient-to-b from-orange-500 to-orange-600 px-3.5 text-xs font-semibold text-white shadow-sm shadow-orange-500/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:from-orange-400 hover:to-orange-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 active:scale-[0.97] sm:h-8"
           >
             <Zap className="h-3.5 w-3.5" />
