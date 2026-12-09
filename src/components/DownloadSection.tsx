@@ -10,11 +10,12 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
+import { trackEvent } from '@/lib/analytics';
 
 type DetectedOS = 'windows' | 'mac' | null;
 
 export const DownloadSection: React.FC = () => {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [detectedOS, setDetectedOS] = useState<DetectedOS>(null);
   const [isInstallGuideOpen, setIsInstallGuideOpen] = useState(false);
   const [downloadingOS, setDownloadingOS] = useState<'windows' | 'mac' | null>(null);
@@ -35,6 +36,7 @@ export const DownloadSection: React.FC = () => {
   }, []);
 
   const handleDownloadClick = (os: 'windows' | 'mac') => {
+    trackEvent('download_installer', { platform: os, locale });
     setDownloadingOS(os);
     setIsInstallGuideOpen(true);
     if (resetTimerRef.current) {

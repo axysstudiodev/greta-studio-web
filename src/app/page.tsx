@@ -1,27 +1,46 @@
-import { Navbar } from '@/components/Navbar';
-import { Hero } from '@/components/Hero';
-import { AppShowcase } from '@/components/AppShowcase';
-import { BentoFeatures } from '@/components/BentoFeatures';
-import { UseCases } from '@/components/UseCases';
-import { Pricing } from '@/components/Pricing';
-import { FAQ } from '@/components/FAQ';
-import { DownloadSection } from '@/components/DownloadSection';
-import { Footer } from '@/components/Footer';
+import type { Metadata } from 'next';
+import { LandingPageContent } from '@/components/LandingPageContent';
+import {
+  buildAlternates,
+  buildStructuredData,
+  EN_KEYWORDS,
+  SITE_URL,
+} from '@/lib/seo';
+import en from '@/i18n/en.json';
+
+export const metadata: Metadata = {
+  title: en.meta.title,
+  description: en.meta.description,
+  keywords: EN_KEYWORDS,
+  alternates: buildAlternates('/', '/es'),
+  openGraph: {
+    title: en.meta.title,
+    description: en.meta.description,
+    url: SITE_URL,
+    locale: 'en_US',
+    alternateLocale: ['es_LA', 'es_ES'],
+    type: 'website',
+    images: [
+      {
+        url: '/images/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: en.meta.title,
+      },
+    ],
+  },
+};
+
+const EN_JSON_LD = buildStructuredData('en');
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#0D0E11] text-[#F3F4F6]">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <AppShowcase />
-        <BentoFeatures />
-        <UseCases />
-        <Pricing />
-        <FAQ />
-        <DownloadSection />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(EN_JSON_LD) }}
+      />
+      <LandingPageContent />
+    </>
   );
 }

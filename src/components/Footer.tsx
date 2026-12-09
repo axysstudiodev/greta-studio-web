@@ -7,7 +7,10 @@ import { Mail } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 
 export const Footer: React.FC = () => {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const homeHref = locale === 'es' ? '/es' : '/';
+  const termsHref = locale === 'es' ? '/es/terms' : '/terms';
+  const privacyHref = locale === 'es' ? '/es/privacy' : '/privacy';
 
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -19,7 +22,7 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
           <div className="flex flex-col items-center gap-1.5 sm:items-start">
             <Link
-              href="/"
+              href={homeHref}
               className="flex items-center gap-2 rounded-md transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
             >
               <Image
@@ -49,14 +52,14 @@ export const Footer: React.FC = () => {
             <span className="hidden h-3.5 w-px bg-[#2A2E39] sm:inline-block" aria-hidden="true" />
 
             <Link
-              href="/terms"
+              href={termsHref}
               className="rounded-md px-1.5 py-1 text-[#9CA3AF] transition-colors duration-150 hover:text-[#F3F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
             >
               {t.footer.termsLink}
             </Link>
 
             <Link
-              href="/privacy"
+              href={privacyHref}
               className="rounded-md px-1.5 py-1 text-[#9CA3AF] transition-colors duration-150 hover:text-[#F3F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
             >
               {t.footer.privacyLink}

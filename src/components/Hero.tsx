@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 import { DEFAULT_SPONSOR_LOGOS } from '@/components/SponsorMarks';
+import { trackEvent } from '@/lib/analytics';
 
 type PreviewMode = 'signature' | 'pattern' | 'ribbon';
 
@@ -62,6 +63,7 @@ export const Hero: React.FC = () => {
     if (!file) return;
     if (customLogoUrl) URL.revokeObjectURL(customLogoUrl);
     setCustomLogoUrl(URL.createObjectURL(file));
+    trackEvent('hero_try_custom_logo', { mode: previewMode });
     e.target.value = '';
   };
 
@@ -70,6 +72,7 @@ export const Hero: React.FC = () => {
     if (files.length === 0) return;
     customSponsorUrls.forEach((url) => URL.revokeObjectURL(url));
     setCustomSponsorUrls(files.map((f) => URL.createObjectURL(f)));
+    trackEvent('hero_try_custom_logo', { mode: 'ribbon', count: files.length });
     e.target.value = '';
   };
 

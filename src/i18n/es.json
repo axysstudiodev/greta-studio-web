@@ -375,7 +375,7 @@
           "bullets": [
             "Datos de Compra y Facturación (vía Creem): Al adquirir una licencia, nuestro Merchant of Record, Creem (creem.io), recopila tu nombre, correo electrónico, país de facturación y método de pago para procesar la orden, calcular impuestos y enviarte tu factura. Nosotros nunca vemos ni almacenamos números de tarjetas bancarias.",
             "Verificación de Asientos de Licencia: Al activar o renovar silenciosamente una licencia Pro o Studio con internet, Greta Studio envía tu clave de licencia, un identificador criptográfico unidireccional de hardware (hash SHA-256), familia de sistema operativo (Windows o macOS), nombre genérico del equipo y versión de la app (ej. v1.6.0) para validar el límite de asientos y firmar tu concesión offline de 30 días.",
-            "Actualizaciones y Preferencia de Idioma: Al iniciar, la app consulta públicamente el manifiesto de versiones para avisarte de actualizaciones y validar versiones mínimas de seguridad. En gretastudio.app solo guardamos el idioma elegido (ES/EN) en el almacenamiento local de tu navegador, sin cookies publicitarias de terceros."
+            "Actualizaciones, Preferencia de Idioma y Analítica Web sin Cookies: Al iniciar, la app consulta públicamente el manifiesto de versiones para avisarte de actualizaciones y validar versiones mínimas de seguridad. En gretastudio.app guardamos el idioma elegido (ES/EN) en el almacenamiento local de tu navegador y utilizamos analítica web anónima y libre de cookies (Umami) para medir vistas agregadas y clics en descargas o compra, sin identificadores personales ni rastreadores publicitarios."
           ]
         },
         {
