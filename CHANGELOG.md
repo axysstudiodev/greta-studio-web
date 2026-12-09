@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 - **Multilingual SEO (`hreflang` `/es` Routes), Rich Structured Data & Cookie-Free Umami Analytics (`GRETA-25`):**
   - Added dedicated Spanish pre-rendered routes (`/es`, `/es/terms`, `/es/privacy`) alongside English canonical routes (`/`, `/terms`, `/privacy`) with bidirectional `hreflang` (`en`, `es`, `x-default`), localized `keywords`, and route-aware navigation in `I18nProvider.tsx`, `Navbar.tsx`, `Footer.tsx`, and `LegalDocumentView.tsx`.
