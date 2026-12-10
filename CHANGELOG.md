@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-09
+
+### Changed
+- **Web Performance & LCP Optimization (`GRETA-26`):**
+  - Generated compressed WebP web variants for brand marks and app icon (`gretastudio_light.webp` `31.2 KB`, `gretastudio_dark.webp` `27.0 KB`, `gretastudio_app_icon.webp` `7.4 KB` — ~98% smaller than the original 1.6 MB SVGs / 621 KB PNG).
+  - Added responsive `sizes`, `fetchPriority="high"` on the `Hero.tsx` LCP image, and explicit `width`/`height` attributes across `Hero.tsx`, `Navbar.tsx`, `Footer.tsx`, `BentoFeatures.tsx`, `AppShowcase.tsx`, and `not-found.tsx`.
+- **Tag-Gated Production Deployments (`.github/workflows/deploy-on-tag.yml`):**
+  - Added GitHub Actions workflow to trigger Vercel production deployments strictly on `v*` release tags (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`).
+
 ## [1.1.0] - 2026-12-08
 
 ### Added
