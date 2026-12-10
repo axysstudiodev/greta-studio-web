@@ -252,7 +252,7 @@ export const AppShowcase: React.FC = () => {
             <div className="flex h-7 shrink-0 items-center justify-between border-b border-[#2A2E39] bg-[#15171C] px-3">
               <div className="flex items-center gap-2">
                 <Image
-                  src="/images/gretastudio_app_icon.png"
+                  src="/images/gretastudio_app_icon.webp"
                   alt="Greta Studio"
                   width={14}
                   height={14}
@@ -457,6 +457,7 @@ export const AppShowcase: React.FC = () => {
                           }
                           alt={t.showcase.app.workspacePhotoAlt}
                           fill
+                          sizes="(max-width: 768px) 92vw, 460px"
                           className="object-cover object-top"
                         />
 
@@ -473,8 +474,8 @@ export const AppShowcase: React.FC = () => {
                           <Image
                             src={
                               isVerticalPhoto
-                                ? '/images/gretastudio_dark.svg'
-                                : '/images/gretastudio_light.svg'
+                                ? '/images/gretastudio_dark.webp'
+                                : '/images/gretastudio_light.webp'
                             }
                             alt={t.showcase.app.signatureAlt}
                             width={96}
@@ -611,6 +612,7 @@ export const AppShowcase: React.FC = () => {
                               src="/images/hero-sport-sample.jpg"
                               alt={t.showcase.app.horizontalPhotoAlt}
                               fill
+                              sizes="48px"
                               className="object-cover"
                             />
                           </div>
@@ -631,6 +633,7 @@ export const AppShowcase: React.FC = () => {
                               src="/images/bento-portrait-sample.jpg"
                               alt={t.showcase.app.verticalPhotoAlt}
                               fill
+                              sizes="48px"
                               className="object-cover object-top"
                             />
                           </div>
@@ -702,7 +705,7 @@ export const AppShowcase: React.FC = () => {
                           }}
                         >
                           <Image
-                            src="/images/gretastudio_light.svg"
+                            src="/images/gretastudio_light.webp"
                             alt={t.showcase.app.lightLogo}
                             width={72}
                             height={22}
@@ -733,7 +736,7 @@ export const AppShowcase: React.FC = () => {
                           }}
                         >
                           <Image
-                            src="/images/gretastudio_dark.svg"
+                            src="/images/gretastudio_dark.webp"
                             alt={t.showcase.app.darkLogo}
                             width={72}
                             height={22}

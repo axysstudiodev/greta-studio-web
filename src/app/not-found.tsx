@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[#0D0E11] px-4 text-center text-[#F3F4F6]">
       <Image
-        src="/images/gretastudio_app_icon.png"
+        src="/images/gretastudio_app_icon.webp"
         alt="Greta Studio"
         width={48}
         height={48}

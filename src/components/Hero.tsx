@@ -86,7 +86,7 @@ export const Hero: React.FC = () => {
     }
   };
 
-  const activeLogoSrc = customLogoUrl ?? '/images/gretastudio_light.svg';
+  const activeLogoSrc = customLogoUrl ?? '/images/gretastudio_light.webp';
 
   const hasCustomActive =
     previewMode === 'ribbon'
@@ -251,8 +251,10 @@ export const Hero: React.FC = () => {
               src="/images/hero-sport-sample.jpg"
               alt={t.hero.samplePhotoAlt}
               fill
+              sizes="(max-width: 896px) 100vw, 896px"
               className="object-cover"
               priority
+              fetchPriority="high"
             />
 
             {/* After Layer: Applied Greta Studio Watermark / Branding (Left side of slider) */}
@@ -266,6 +268,8 @@ export const Hero: React.FC = () => {
                   <img
                     src={activeLogoSrc}
                     alt={t.hero.signatureAlt}
+                    width={200}
+                    height={68}
                     className="h-7 w-auto max-w-[160px] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:h-9 sm:max-w-[200px]"
                   />
                 </div>
@@ -282,6 +286,8 @@ export const Hero: React.FC = () => {
                         <img
                           src={activeLogoSrc}
                           alt={t.hero.watermarkAlt}
+                          width={130}
+                          height={44}
                           className="h-5 w-auto max-w-[110px] object-contain drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] sm:h-7 sm:max-w-[130px]"
                         />
                       </div>
