@@ -248,7 +248,7 @@ export const Hero: React.FC = () => {
           <div className="relative aspect-[16/9] w-full select-none overflow-hidden rounded-b-xl bg-[#0D0E11]">
             {/* Base Real Photograph */}
             <Image
-              src="/images/hero-sport-sample.jpg"
+              src="/images/hero-sport-sample.webp"
               alt={t.hero.samplePhotoAlt}
               fill
               sizes="(max-width: 896px) 100vw, 896px"
