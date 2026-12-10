@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
               className="flex items-center gap-2 rounded-md transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
             >
               <Image
-                src="/images/gretastudio_app_icon.png"
+                src="/images/gretastudio_app_icon.webp"
                 alt="Greta Studio"
                 width={24}
                 height={24}

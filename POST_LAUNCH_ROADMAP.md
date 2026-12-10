@@ -9,8 +9,8 @@
 
 ### 1.1 Verificación e Indexación en Google Search Console
 
-- [ ] **Alta de propiedad:** Registrar la propiedad de dominio `gretastudio.app` en [Google Search Console](https://search.google.com/search-console) mediante verificación por registro DNS `TXT` en Cloudflare.
-- [ ] **Envío de Sitemap:** Enviar `https://gretastudio.app/sitemap.xml` y validar que `/`, `/terms` y `/privacy` estén indexados sin errores ni bloqueos en `robots.txt`.
+- [x] **Alta de propiedad:** Registrar la propiedad de dominio `gretastudio.app` en [Google Search Console](https://search.google.com/search-console) mediante verificación por registro DNS `TXT` en Cloudflare.
+- [x] **Envío de Sitemap:** Enviar `https://gretastudio.app/sitemap.xml` y pedir indexación de `/` y `/es`.
 - [ ] **Inspección de URL & Rich Results:** Validar con _Rich Results Test_ el bloque JSON-LD `SoftwareApplication` ya presente en `layout.tsx` (`offers`, `operatingSystem`, `PhotographyApplication`).
 
 ### 1.2 Estrategia para Posicionar en los Primeros Resultados
@@ -19,8 +19,8 @@
   - Revisar `<h1>`, `<h2>`, densidad de palabras clave de alta intención (_"batch watermark software for photographers"_, _"marca de agua por lotes para fotógrafos"_, _"photo watermarking app Windows Mac offline"_), etiquetas `<meta>` / Open Graph, bloqueo `/success` en `robots.ts` y esquemas JSON-LD enriquecidos (`SoftwareApplication` + `Organization` + `FAQPage`).
 - [x] **Soporte SEO Multilingüe Real (`hreflang` + rutas `/` y `/es`):**
   - Añadidas rutas estáticas pre-renderizadas en español (`/es`, `/es/terms`, `/es/privacy`) junto a las inglesas (`/`, `/terms`, `/privacy`), etiquetas `canonical` y `hreflang` bidireccionales (`en`, `es`, `x-default`) y `sitemap.xml` multilingüe.
-- [ ] **Core Web Vitals & Performance:**
-  - Medir LCP, CLS e INP con PageSpeed Insights sobre `https://gretastudio.app`.
+- [x] **Core Web Vitals & Performance:**
+  - Medidos LCP, CLS e INP en PageSpeed Insights (`Accessibility/Best Practices/SEO: 100`, `Desktop: 94`, `Mobile: 75` por peso de SVGs/imágenes). Optimizados logos/icono a `.webp` (~98% más ligeros), `sizes` y `fetchPriority="high"` en Hero. _(Pendiente re-medir tras deploy)_.
 - [ ] **Estrategia de Contenido & Backlinks (Off-Page):**
   - Páginas de comparación/casos de uso específicos (ej. _Lightroom vs Greta Studio para marcas de agua masivas_), directorios de software indie (Product Hunt, AlternativeTo, BetaList) y enlaces desde GitHub Releases y redes de Covado Labs.
 
@@ -40,7 +40,7 @@ Evaluar qué herramientas realmente aportan valor sin inflar costos ni compromet
 
 - [x] Revisar los planes gratuitos vigentes de **Umami** (Cloud vs self-hosted), **Sentry** (Developer Free) y **Better Stack** (Free Uptime Monitor).
 - [x] Decidir cuáles se activan en `greta-studio-web`: elegido **Umami Analytics** (cookie-free, `< 2 KB`), dejando Sentry y Better Stack como opcionales sin peso extra en el bundle.
-- [x] Integrar **Umami** en código (`UmamiAnalytics.tsx` + eventos `download_installer`, `begin_checkout`, `hero_try_custom_logo`) y actualizar la Política de Privacidad (`/privacy` y `/es/privacy`). _(Pendiente solo pegar `NEXT_PUBLIC_UMAMI_WEBSITE_ID` en Vercel)_.
+- [x] Integrar **Umami** en código (`UmamiAnalytics.tsx` + eventos `download_installer`, `begin_checkout`, `hero_try_custom_logo`) y actualizar la Política de Privacidad (`/privacy` y `/es/privacy`). _(Activo en producción con `NEXT_PUBLIC_UMAMI_WEBSITE_ID` en Vercel)_.
 
 ---
 

@@ -56,13 +56,14 @@ export const BentoFeatures: React.FC = () => {
                 src="/images/bento-portrait-sample.jpg"
                 alt="Editorial portrait auto-contrast demo"
                 fill
+                sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover object-top"
               />
               {/* Left (Bright zone -> Dark Signature) */}
               <div className="relative flex items-end justify-start border-r border-white/20 p-3.5">
                 <div className="rounded-lg bg-white/75 px-2.5 py-1.5 shadow-sm backdrop-blur-xs">
                   <Image
-                    src="/images/gretastudio_dark.svg"
+                    src="/images/gretastudio_dark.webp"
                     alt="Dark signature"
                     width={96}
                     height={26}
@@ -78,7 +79,7 @@ export const BentoFeatures: React.FC = () => {
               <div className="relative flex items-end justify-end p-3.5">
                 <div className="rounded-lg bg-black/45 px-2.5 py-1.5 shadow-sm backdrop-blur-xs">
                   <Image
-                    src="/images/gretastudio_light.svg"
+                    src="/images/gretastudio_light.webp"
                     alt="Light signature"
                     width={96}
                     height={26}
@@ -159,7 +160,7 @@ export const BentoFeatures: React.FC = () => {
                 {Array.from({ length: 6 }).map((_, idx) => (
                   <Image
                     key={idx}
-                    src="/images/gretastudio_light.svg"
+                    src="/images/gretastudio_light.webp"
                     alt="Greta Watermark"
                     width={72}
                     height={20}
