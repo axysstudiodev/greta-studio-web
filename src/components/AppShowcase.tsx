@@ -452,8 +452,8 @@ export const AppShowcase: React.FC = () => {
                         <Image
                           src={
                             isVerticalPhoto
-                              ? '/images/bento-portrait-sample.jpg'
-                              : '/images/hero-sport-sample.jpg'
+                              ? '/images/bento-portrait-sample.webp'
+                              : '/images/hero-sport-sample.webp'
                           }
                           alt={t.showcase.app.workspacePhotoAlt}
                           fill
@@ -609,7 +609,7 @@ export const AppShowcase: React.FC = () => {
                         >
                           <div className="relative h-6 w-9 overflow-hidden rounded-xs">
                             <Image
-                              src="/images/hero-sport-sample.jpg"
+                              src="/images/hero-sport-sample.webp"
                               alt={t.showcase.app.horizontalPhotoAlt}
                               fill
                               sizes="48px"
@@ -630,7 +630,7 @@ export const AppShowcase: React.FC = () => {
                         >
                           <div className="relative h-6 w-4.5 overflow-hidden rounded-xs">
                             <Image
-                              src="/images/bento-portrait-sample.jpg"
+                              src="/images/bento-portrait-sample.webp"
                               alt={t.showcase.app.verticalPhotoAlt}
                               fill
                               sizes="48px"

@@ -53,7 +53,7 @@ export const BentoFeatures: React.FC = () => {
             {/* Visual Split Demo on Real Portrait */}
             <div className="relative mt-6 grid h-48 grid-cols-2 overflow-hidden rounded-xl border border-[#2A2E39] bg-[#0D0E11] sm:h-56">
               <Image
-                src="/images/bento-portrait-sample.jpg"
+                src="/images/bento-portrait-sample.webp"
                 alt="Editorial portrait auto-contrast demo"
                 fill
                 sizes="(max-width: 1024px) 100vw, 600px"
